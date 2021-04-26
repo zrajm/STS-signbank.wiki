@@ -18,6 +18,16 @@ None so far. :(
   instructions for [Global-signbank].
 
 
+# [FinSL-signbank] Documentation
+
+* https://finsl-signbank.readthedocs.io/
+* https://github.com/Signbank/FinSL-signbank/wiki
+
+   See also docs in the 'docs' directory, in 'finsl-signbank'.
+
+
+[FinSL-signbank]: https://signbank.csc.fi/
+
 [Swedish Sign Language Signbank]: https://signbank.ling.su.se/
 
 [STS-signbank]: https://github.com/zrajm/STS-signbank
