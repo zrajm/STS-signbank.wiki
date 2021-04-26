@@ -8,4 +8,8 @@ nature.
 [1]: https://signbank.ling.su.se/
 
 
+# Admin Guides
+
+* [Installing a Signbank](Installing-Signbank)
+
 <!--eof-->
