@@ -7,6 +7,8 @@ installation](#create-python-virtual-environment) using the following:
     $ source venv/bin/activate         # activate the venv
 
 
+# Contents
+
 - [Download from GitHub](#download-from-github)
 - [Create Python Virtual Environment](#create-python-virtual-environment)
 - [Install Required Python Modules](#install-required-python-modules)
