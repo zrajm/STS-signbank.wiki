@@ -12,7 +12,6 @@ installation](#create-python-virtual-environment) using the following:
 - [Download from GitHub](#download-from-github)
 - [Create Python Virtual Environment](#create-python-virtual-environment)
 - [Install Required Python Modules](#install-required-python-modules)
-- [Setting up Django Admin Pages (Static Files)](#setting-up-django-admin-pages--static-files-)
 - [Setting up Django Admin Pages (Static Files)](#setting-up-django-admin-pages-static-files)
 - [Configuring Signbank](#configuring-signbank)
   * [1. `signbank/settings/base.py`](#1-signbanksettingsbasepy)
@@ -21,6 +20,7 @@ installation](#create-python-virtual-environment) using the following:
 - [Setting Up the Database](#setting-up-the-database)
   * [Set Home Page Name in Database](#set-home-page-name-in-database)
 - [Create Admin User](#create-admin-user)
+- [Server Configuration](#server-configuration)
 
 
 # Download from GitHub
@@ -107,7 +107,7 @@ the following to resolve the situation:
 
 This symlinks from the static directory for the relevant packages (which were
 only two, namely `gis` and `admin`). After this the admin pages loaded just
-fine. [https://signbank.ling.su.se/admin/]
+fine. https://signbank.ling.su.se/admin/
 
 
 # Configuring Signbank
@@ -282,6 +282,7 @@ Restoring the database from the dump is achieved using:
 
      $ sqlite3 signbank.db <signbank.db.dump.txt
 
+
 # Create Admin User
 
     $ python bin/develop.py createsuperuser
@@ -290,5 +291,35 @@ Now you should be able to login through the Django admin interface using the
 username and password specified for the `createsuperuser` command.
 
     http://localhost:8000/admin/
+
+
+# Server Configuration
+
+When running a signbank system on a development machine, it is usually
+convenient to let Django serve all the files, but when setting up a production
+server it might be sensible to let some other system serve static and media
+files.
+
+In the Stockholm university setup, our server use nginx to serve these files,
+and a couple of extra steps needs to be performed inside the Django setup to
+make this work.
+
+When serving files using Django, all the packages installed in your `venv` seem
+to get their respective `static` directory automatically served, however, the
+external nginx system we use only serve static files from one directory (namely
+the `signbank/static/` directory inside the repository). We thus need to make
+sure all static files can be reached from here.
+
+The easiest way to achieve this is to:
+
+    $ cd signbank/static
+    $ ln -s ../../venv/lib/python*/site-packages/*/static/* .
+
+This will add symlinks from `signbank/static` to all the relevant package
+static directories.
+
+If this is not done, then some parts (e.g. the loading editing of pages) of the
+signbank will not load properly, and if you open the console you'll see error
+messages indicating 404 errors.
 
 <!--[eof]-->
