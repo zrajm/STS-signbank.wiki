@@ -1,6 +1,18 @@
 This details how to install Signbank inside a Python virtual environment. It
 assumes that you're `python3` unless stating otherwise.
 
+- [Download from GitHub](#download-from-github)
+- [Create Python Virtual Environment](#create-python-virtual-environment)
+- [Install Required Python Modules](#install-required-python-modules)
+- [Setting up Django Admin Pages (Static Files)](#setting-up-django-admin-pages--static-files-)
+- [Configuring the Signbank](#configuring-the-signbank)
+  * [1. `signbank/settings/base.py`](#1--signbank-settings-basepy-)
+  * [2. `signbank/settings/production.py`](#2--signbank-settings-productionpy-)
+  * [3. `signbank/settings/settings_secret.py`](#3--signbank-settings-settings-secretpy-)
+- [Setting Up the Database](#setting-up-the-database)
+  * [Set Home Page Name in Database](#set-home-page-name-in-database)
+- [Create an admin user](#create-an-admin-user)
+
 
 # Download from GitHub
 
