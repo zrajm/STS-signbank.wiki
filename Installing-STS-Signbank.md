@@ -1,5 +1,11 @@
-This details how to install Signbank inside a Python virtual environment. It
-assumes that you're `python3` unless stating otherwise.
+This guide assumes `python3` unless stating otherwise. It details how to
+install STS-signbank inside a Python virtual environment. Before running any of
+the commands below you need to enter the `venv` you [set up during
+installation](#create-python-virtual-environment) using the following:
+
+    $ cd sts-signbank                  # your signbank directory
+    $ source venv/bin/activate         # activate the venv
+
 
 - [Download from GitHub](#download-from-github)
 - [Create Python Virtual Environment](#create-python-virtual-environment)
@@ -20,11 +26,11 @@ assumes that you're `python3` unless stating otherwise.
 
 Zrajm's fork (with some modifications like an added Swedish translation).
 
-    git clone https://github.com/zrajm/STS-signbank.git sts-signbank
+    $ git clone https://github.com/zrajm/STS-signbank.git sts-signbank
 
 The original Finnish signbank:
 
-    git clone https://github.com/Signbank/FinSL-signbank.git finsl-signbank
+    $ git clone https://github.com/Signbank/FinSL-signbank.git finsl-signbank
 
 
 # Create Python Virtual Environment
@@ -42,9 +48,9 @@ shell always show '(venv)'. To remind you of this all below code snippets will
 include the activation command, even though, if you're already in the virtual
 environment you will not need to execute it again.
 
-    cd sts-signbank
-    python3 -m venv venv            # or 'virtualenv -ppython3 venv'
-    source venv/bin/activate
+    $ cd sts-signbank
+    $ python3 -m venv venv            # or 'virtualenv -ppython3 venv'
+    $ source venv/bin/activate
 
 For me, `python3 -mvenv venv` failed with an error message suggesting I should
 install `python3-venv`, but I'm not root on the production server so I couldn't
@@ -58,11 +64,10 @@ environment.)
 
 (Section updated: 2021-04-21)
 
-    cd sts-signbank && source venv/bin/activate
-    #pip install wheel                        # if install fails
-    pip install -r requirements.txt
-    pip install django-debug-toolbar          # need for db later
-    pip install docutils
+    $ #pip install wheel                        # if install fails
+    $ pip install -r requirements.txt
+    $ pip install django-debug-toolbar          # need for db later
+    $ pip install docutils
 
 (If you get the error "error: invalid command 'bdist_wheel'" when installing
 the requirements, this is solved by first installing the Python module `wheel`
@@ -94,8 +99,8 @@ CSS file the frontend was trying to load could be found in one of the
 site-package directories created during the pip installation. In the end I did
 the following to resolve the situation:
 
-    cd sts-signbank/signbank/static/
-    ln -s ../../venv/lib/python3.5/site-packages/django/contrib/*/static/* .
+    $ cd sts-signbank/signbank/static/
+    $ ln -s ../../venv/lib/python3.5/site-packages/django/contrib/*/static/* .
 
 This symlinks from the static directory for the relevant packages (which were
 only two, namely `gis` and `admin`). After this the admin pages loaded just
@@ -106,9 +111,9 @@ fine. [https://signbank.ling.su.se/admin/]
 
 The following files need to be edited:
 
-    signbank/settings/base.py           # Not on SU install
-    signbank/settings/production.py
-    signbank/settings/settings_secret.py
+    $ signbank/settings/base.py           # Not on SU install
+    $ signbank/settings/production.py
+    $ signbank/settings/settings_secret.py
 
 
 ## 1. `signbank/settings/base.py`
@@ -191,7 +196,7 @@ bin/develop.py runserver 0.0.0.0:8000`).
 
 Then I copied the secret settings template:
 
-    cp -a signbank/settings/settings_secret.py.template signbank/settings/settings_secret.py
+    $ cp -a signbank/settings/settings_secret.py.template signbank/settings/settings_secret.py
 
 Modified settings in `signbank/settings/settings_secret.py` (to generate a
 secret key use https://miniwebtool.com/django-secret-key-generator/):
@@ -225,15 +230,14 @@ this section:
 “First create migrations for django flatpages app to add translation fields
 with django-modeltranslation:”
 
-    cd sts-signbank && source venv/bin/activate
-    pip install -r requirements.txt      # if you haven't already
-    pip install django-debug-toolbar     # required by following command
-    python bin/develop.py makemigrations
+    $ pip install -r requirements.txt      # if you haven't already
+    $ pip install django-debug-toolbar     # required by following command
+    $ python bin/develop.py makemigrations
 
 “Then migrate and load fixture for flatpages:”
 
-    python bin/develop.py migrate
-    python bin/develop.py loaddata flatpages_initial_data
+    $ python bin/develop.py migrate
+    $ python bin/develop.py loaddata flatpages_initial_data
 
 [Database migration]: https://finsl-signbank.readthedocs.io/en/latest/installation.html#database-migration
 
@@ -259,8 +263,7 @@ Which was pretty useless.
 One way to fix this problem is to dump the database to a text file, then change
 the value in the dump and restore the database from the dumped file.
 
-    cd signbank
-    sqlite3 signbank.db .dump >signbank.db.dump.txt
+    $ sqlite3 signbank.db .dump >signbank.db.dump.txt
 
 Thereafter, open the file `signbank.db.dump.txt` in your favorite editor and
 find the following line (where <domain> is whatever your current configuration
@@ -274,12 +277,11 @@ installation of your own, or anywhere in between).
 
 Restoring the database from the dump is achieved using:
 
-     sqlite3 signbank.db <signbank.db.dump.txt
+     $ sqlite3 signbank.db <signbank.db.dump.txt
 
 # Create an admin user
 
-    cd sts-signbank && source venv/bin/activate
-    python bin/develop.py createsuperuser
+    $ python bin/develop.py createsuperuser
 
 Now you should be able to login through the Django admin interface using the
 username and password specified for the `createsuperuser` command.
