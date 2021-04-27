@@ -1,0 +1,62 @@
+<!--*- markdown -*-->
+
+# Accessing FinSL-Signbank
+## External Controlled Vocabulary
+
+Or have a look at one of our public ECV's:
+ http://signbank.csc.fi/dictionary/public-ecv/1
+
+> * In the end I'm looking to create an "External Controlled Vocabulary" for
+> ELAN, to facilitate annotation work. Is this something you have any
+> experience with? I've tried to find documentation on the API used, but
+> haven't been able to find a specification for the API protocol, or server
+> implementation. – Would you happen to know where I can find some
+> documentation on this? (Is it by any chance a part of SignBank software?)
+
+I'm not aware of any documentation about that, but it doesn't mean none exists.
+FinSL-signbank automatically creates those "Externally Controlled Vocabularies"
+for each Dataset.
+
+I believe the "Externally Controlled Vocabularies" are intended to be loaded as
+files, but I didn't like that and found out that I can just use an endpoint to
+serve the XML ELAN uses.
+
+How I tackled that, is by reading the ELAN's document type definition rules
+(DTD) and implementing a compatible XML file to FinSL-signbank. If you need to
+work on your own and what we did doesn't fix your issues, you could look at our
+simple template:
+
+https://github.com/Signbank/FinSL-signbank/blob/master/signbank/dictionary/templates/dictionary/xml_glosslist_template.xml
+
+Or have a look at one of our public ECV's:
+http://signbank.csc.fi/dictionary/public-ecv/1
+
+One thing to note, is that when we did this, ELAN was unable to handle HTTPS
+endpoints, so you have to use HTTP instead. I am not sure if they have fixed
+that already.
+
+# Accessing ISOF SignBank
+
+http://www.isof.se/sprak/minoritetssprak/svenskt-teckensprak/samhallsordlista-svenska-till-svenskt-teckensprak.html
+
+# Other Stuff
+## Static files
+
+On how Django handles statics files
+https://stackoverflow.com/a/48776397/351162
+
+    $ python bin/production.py collectstatic
+
+    You have requested to collect static files at the destination
+    location as specified in your settings:
+
+        /home/stsbank/sts-signbank/signbank/static
+
+    This will overwrite existing files!
+    Are you sure you want to do this?
+
+    Type 'yes' to continue, or 'no' to cancel: yes
+
+    231 static files copied to '/home/stsbank/sts-signbank/signbank/static'.
+
+# [eof]

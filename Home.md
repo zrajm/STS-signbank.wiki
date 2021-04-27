@@ -28,6 +28,7 @@ documentation for FinSL-signbank:
 * [FinSL-signbank Wiki](https://github.com/Signbank/FinSL-signbank/wiki)
 * [FinSL-signbank `docs` directory on Github](https://github.com/Signbank/FinSL-signbank/tree/master/docs)
 
+
 [Finnish Signbank]: https://signbank.csc.fi/
 
 [Swedish Signbank]: https://signbank.ling.su.se/
@@ -38,5 +39,4 @@ documentation for FinSL-signbank:
 
 [Global-signbank]: https://github.com/Signbank/Global-signbank
 
-
-<!--eof-->
+<!--[eof]-->
