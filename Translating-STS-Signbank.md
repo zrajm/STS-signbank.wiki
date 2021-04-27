@@ -7,30 +7,34 @@ Swedish.
 
 The below stuff assumes you already have an instance of STS-signbank (or
 FinSL-signbank) up and running on a machine running Ubuntu Linux (see
-[Installing STS-Signbank]).
+[Installing STS-Signbank]). 
+
+All commands below should be executed inside the Python virtual environment you
+set up for your signbank during installation. To enter your `venv` run the
+following:
+
+    $ cd sts-signbank                  # your signbank directory
+    $ source venv/bin/activate         # activate the venv
 
 
 # Adding a New Language
 
-The file `[docs/translation.rst]` in the [FinSL-signbank] Github repo contains
-some interesting docs.
+The file [docs/translation.rst] in the [FinSL-signbank] Github repo contains
+information relevant to this.
 
-Add the relevant language to 'LANGUAGES' in the `[signbank/settings/base.py]`
-config file.
+Add the relevant language to `LANGUAGES` in the `signbank/settings/base.py`
+config file, then run:
 
-Run:
+    $ python bin/develop.py makemigrations
+    $ python bin/develop.py migrate
 
-    python bin/develop.py makemigrations
-    python bin/develop.py migrate
-
-The page should now load again, and have the extra language button enabled.
+If you now reload the signbank page you should have, and an extra language
+button enabled.
 
 This will have to be performed separately for the production environment:
 
-    python bin/production.py makemigrations
-    python bin/production.py migrate
-
-Works! Yay!
+    $ python bin/production.py makemigrations
+    $ python bin/production.py migrate
 
 
 # Updating Translations
@@ -50,7 +54,6 @@ To prepare or update `.po` file with all the messages currently existing in the
 source code, run the following command ('-i venv' option ignores the python
 virtual environment folder, and does not traverse code found there).
 
-    $ cd sts-signbank && source venv/bin/activate
     $ python bin/develop.py makemessages -i venv
 
 
@@ -60,8 +63,7 @@ After having updated the `.po` file, the new messages can be compiled using the
 following command (the `--locale sv` option is optional, if not used then
 *everything* is recompiled, and that just takes a bit longer).
 
-    #cd sts-signbank && source venv/bin/activate
-    python bin/develop.py compilemessages --locale sv
+    $ python bin/develop.py compilemessages --locale sv
 
 NOTE: If you get the error 'CommandError: Can't find msgfmt. Make sure you have
 GNU gettext tools 0.15 or newer installed.' when running the above command, run
@@ -73,8 +75,6 @@ GNU gettext tools 0.15 or newer installed.' when running the above command, run
 If everything is configured correctly, you can start a local instance with
 following commands:
 
-    $ cd finsl-signbank
-    $ source venv/bin/activate
     $ python bin/develop.py runserver localhost:8000
 
 And then access it through: `http://localhost:8000/`.
@@ -100,10 +100,10 @@ traffic between the two.)
 Or run in your network/internet by entering your IPaddress or your hostname
 (you can change the port if needed).
 
-    $ cd finsl-signbank && source venv/bin/activate
     $ python bin/production.py runserver 0.0.0.0:8080
 
-[https://finsl-signbank.readthedocs.io/en/latest/installation.html#database-migration]
+(See also FinSL-signbank [Database
+Migration](https://finsl-signbank.readthedocs.io/en/latest/installation.html#database-migration).)
 
 
 ## Performing 'migrations' (If Needed)
@@ -126,8 +126,7 @@ Sometimes you can get the following error message on startup:
 
 In these cases, press Ctrl-C and run:
 
-    cd sts-signbank && source venv/bin/activate  # (might not be needed)
-    python bin/develop.py migrate
+    $ python bin/develop.py migrate
 
 When its running you should see something like:
 
@@ -150,8 +149,9 @@ When its running you should see something like:
 control for the database schema. The are used to apply any changes to the
 models (i.e. add or delete fields in the database schema).
 
-Further documentation on migrations can be found here:
-https://docs.djangoproject.com/en/3.1/topics/migrations/
+Further documentation on migrations can be found in the Django documentation on
+[Migrations](https://docs.djangoproject.com/en/3.1/topics/migrations/).
+
 
 [signbank/settings/base.py]: https://github.com/zrajm/STS-signbank/blob/master/signbank/settings/base.py
 
