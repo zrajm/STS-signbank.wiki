@@ -1,7 +1,7 @@
 ## Welcome to the STS-signbank wiki!
 
 This wiki consists of the various guides and info that we've collected while
-working with the [Swedish Signbank]. Some of this will be intended for users of
+working with the [Swedish signbank]. Some of this will be intended for users of
 the Signbank, while other parts of it is more technical in nature and is
 intended for developers working with the code.
 
@@ -18,7 +18,7 @@ None so far. :(
   instructions for [Global-signbank].
 
 
-# Documentation for the [Finnish Signbank]
+# Documentation for FinSL-signbank
 
 [STS-signbank] is forked from the [FinSL-signbank] code, which means that a lot
 of their documentation also applies to us. Here are some links to the
@@ -29,14 +29,24 @@ documentation for FinSL-signbank:
 * [FinSL-signbank `docs` directory on Github](https://github.com/Signbank/FinSL-signbank/tree/master/docs)
 
 
-[Finnish Signbank]: https://signbank.csc.fi/
+# Links to Various Signbanks
 
-[Swedish Signbank]: https://signbank.ling.su.se/
+* [Swedish signbank]
+* [Institutet för språk och folkminnen:
+  Samhällsordlista](https://www.isof.se/sprak/minoritetssprak/svenskt-teckensprak/samhallsordlista-svenska-till-svenskt-teckensprak.html)
+  – Institute for Language and Folklore have a signbank for societal words in
+  Swedish Sign Language.
+* [Finnish signbank]
+* [Global signbank]
 
-[STS-signbank]: https://github.com/zrajm/STS-signbank
+* [List of Signbanks on Github](https://github.com/Signbank)
+
+[Finnish signbank]: https://signbank.csc.fi/
+[Global signbank]: https://signbank.science.ru.nl/
+[Swedish signbank]: https://signbank.ling.su.se/
 
 [FinSL-signbank]: https://github.com/Signbank/FinSL-signbank
-
 [Global-signbank]: https://github.com/Signbank/Global-signbank
+[STS-signbank]: https://github.com/zrajm/STS-signbank
 
 <!--[eof]-->
