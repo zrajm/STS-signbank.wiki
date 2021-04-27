@@ -7,7 +7,7 @@ Swedish.
 
 The below stuff assumes you already have an instance of STS-signbank (or
 FinSL-signbank) up and running on a machine running Ubuntu Linux (see
-[Installing STS-Signbank]). 
+[Installing STS-Signbank]).
 
 All commands below should be executed inside the Python virtual environment you
 set up for your signbank during installation. To enter your `venv` run the

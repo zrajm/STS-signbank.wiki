@@ -13,13 +13,14 @@ installation](#create-python-virtual-environment) using the following:
 - [Create Python Virtual Environment](#create-python-virtual-environment)
 - [Install Required Python Modules](#install-required-python-modules)
 - [Setting up Django Admin Pages (Static Files)](#setting-up-django-admin-pages--static-files-)
-- [Configuring the Signbank](#configuring-the-signbank)
-  * [1. `signbank/settings/base.py`](#1--signbank-settings-basepy-)
-  * [2. `signbank/settings/production.py`](#2--signbank-settings-productionpy-)
-  * [3. `signbank/settings/settings_secret.py`](#3--signbank-settings-settings-secretpy-)
+- [Setting up Django Admin Pages (Static Files)](#setting-up-django-admin-pages-static-files)
+- [Configuring Signbank](#configuring-signbank)
+  * [1. `signbank/settings/base.py`](#1-signbanksettingsbasepy)
+  * [2. `signbank/settings/production.py`](#2-signbanksettingsproductionpy)
+  * [3. `signbank/settings/settings_secret.py`](#3-signbanksettingssettings_secretpy)
 - [Setting Up the Database](#setting-up-the-database)
   * [Set Home Page Name in Database](#set-home-page-name-in-database)
-- [Create an admin user](#create-an-admin-user)
+- [Create Admin User](#create-admin-user)
 
 
 # Download from GitHub
@@ -109,7 +110,7 @@ only two, namely `gis` and `admin`). After this the admin pages loaded just
 fine. [https://signbank.ling.su.se/admin/]
 
 
-# Configuring the Signbank
+# Configuring Signbank
 
 The following files need to be edited:
 
@@ -281,7 +282,7 @@ Restoring the database from the dump is achieved using:
 
      $ sqlite3 signbank.db <signbank.db.dump.txt
 
-# Create an admin user
+# Create Admin User
 
     $ python bin/develop.py createsuperuser
 
