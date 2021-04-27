@@ -1,0 +1,2 @@
+![CC BY-NC-SA](https://github.com/zrajm/STS-signbank/raw/master/signbank/static/img/sharerules.png)  
+[Swedish Signbank](https://signbank.ling.su.se/) is created and maintained by: [Sign Language Section, Department of Linguistics, Stockholm university](https://www.ling.su.se/english/sign-language-section). Content license: [Creative Commons Attribution/Non-Commercial/Share-Alike 2.5](http://creativecommons.org/licenses/by-nc-sa/2.5/). Source code license: [3-Clause BSD License](https://github.com/zrajm/STS-signbank/blob/master/LICENSE).
