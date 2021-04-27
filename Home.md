@@ -1,9 +1,8 @@
 Welcome to the STS-signbank wiki!
 
 This wiki consists of the various guides and info that we've collected while
-working with the [Swedish Sign Language Signbank]. Some of this will be
-intended for users of the Signbank, while some of it is more technical in
-nature.
+working with the [Swedish Signbank]. Some of this will be intended for users of
+the Signbank, while some of it is more technical in nature.
 
 # User Guides
 
@@ -18,17 +17,15 @@ None so far. :(
   instructions for [Global-signbank].
 
 
-# [FinSL-signbank] Documentation
+# Documentation for the [Finnish Signbank]
 
-* https://finsl-signbank.readthedocs.io/
-* https://github.com/Signbank/FinSL-signbank/wiki
+* [FinSL-signbank Documentation](https://finsl-signbank.readthedocs.io/)
+* [FinSL-signbank Wiki](https://github.com/Signbank/FinSL-signbank/wiki)
+* [FinSL-signbank `docs` dir on Github](https://github.com/Signbank/FinSL-signbank/tree/master/docs)
 
-   See also docs in the 'docs' directory, in 'finsl-signbank'.
+[Finnish Signbank]: https://signbank.csc.fi/
 
-
-[FinSL-signbank]: https://signbank.csc.fi/
-
-[Swedish Sign Language Signbank]: https://signbank.ling.su.se/
+[Swedish Signbank]: https://signbank.ling.su.se/
 
 [STS-signbank]: https://github.com/zrajm/STS-signbank
 
