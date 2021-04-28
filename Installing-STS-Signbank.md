@@ -295,6 +295,8 @@ username and password specified for the `createsuperuser` command.
 
 # Server Configuration
 
+(Section added: 2021-04-28)
+
 When running a signbank system on a development machine, it is usually
 convenient to let Django serve all the files, but when setting up a production
 server it might be sensible to let some other system serve static and media
@@ -321,5 +323,25 @@ static directories.
 If this is not done, then some parts (e.g. the loading editing of pages) of the
 signbank will not load properly, and if you open the console you'll see error
 messages indicating 404 errors.
+
+Hmm. Apparently the right way to handle this is actually to use the following.
+
+    $ python bin/production.py collectstatic
+
+    You have requested to collect static files at the destination
+    location as specified in your settings:
+
+        /home/stsbank/sts-signbank/signbank/static
+
+    This will overwrite existing files!
+    Are you sure you want to do this?
+
+    Type 'yes' to continue, or 'no' to cancel: yes
+
+    231 static files copied to '/home/stsbank/sts-signbank/signbank/static'.
+
+For some further information on how Django handles statics files:
+https://stackoverflow.com/a/48776397/351162
+
 
 <!--[eof]-->
