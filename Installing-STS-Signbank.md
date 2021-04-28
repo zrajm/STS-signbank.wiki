@@ -20,7 +20,7 @@ installation](#create-python-virtual-environment) using the following:
 - [Setting Up the Database](#setting-up-the-database)
   * [Set Home Page Name in Database](#set-home-page-name-in-database)
 - [Create Admin User](#create-admin-user)
-- [Server Configuration](#server-configuration)
+- [Production Server Configuration](#production-server-configuration)
 
 
 # Download from GitHub
@@ -293,7 +293,7 @@ username and password specified for the `createsuperuser` command.
     http://localhost:8000/admin/
 
 
-# Server Configuration
+# Production Server Configuration
 
 (Section added: 2021-04-28)
 
