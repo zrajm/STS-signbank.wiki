@@ -5,9 +5,14 @@ working with the [Swedish signbank]. Some of this will be intended for users of
 the Signbank, while other parts of it is more technical in nature and is
 intended for developers working with the code.
 
+
 # User Guides
 
-None so far. :(
+There are no user-centric guides on this wiki (yet). :(
+
+The [Global-signbank manual] might be of use here (though there are differences
+between Global-signbank, and FinSL-signbank which STS-signbank is based on,
+there are also many similarities).
 
 
 # Admin Guides
@@ -48,5 +53,7 @@ documentation for FinSL-signbank:
 [FinSL-signbank]: https://github.com/Signbank/FinSL-signbank
 [Global-signbank]: https://github.com/Signbank/Global-signbank
 [STS-signbank]: https://github.com/zrajm/STS-signbank
+
+[Global-signbank manual]: http://doi.org/10.13140/RG.2.2.16205.67045/1
 
 <!--[eof]-->
